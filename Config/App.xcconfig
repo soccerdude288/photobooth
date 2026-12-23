@@ -1,0 +1,6 @@
+// Shared by every target. Don't edit this for your own signing: copy
+// Local.example.xcconfig to Local.xcconfig, which git ignores, and set it there.
+BUNDLE_ID_PREFIX = com.example
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

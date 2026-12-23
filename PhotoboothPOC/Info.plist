@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>SnapSpot</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_ipp._tcp</string>
+		<string>_ipps._tcp</string>
+		<string>_pb-logs._tcp</string>
+		<string>_pb-remote._tcp</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Used to control your Sony camera over USB, to use this device's front camera as a backup and for video messages, and to scan a booth's pairing code.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Connects to the photo printer on your local network so the Operator can print and check its status, lets the Operator's phone watch and control the booth over the booth's Wi-Fi, and sends diagnostic logs to the Operator's computer.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Records sound for video messages from this device's microphone or the HDMI capture card, and listens for the camera's shutter click to time it in the Operator's shutter test.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Saves the photos and videos you take to your library.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Saves the photos and videos you take to a SnapSpot Booth album.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>DMSerifDisplay-Regular.ttf</string>
+		<string>Jost.ttf</string>
+		<string>BricolageGrotesque.ttf</string>
+		<string>PlusJakartaSans.ttf</string>
+		<string>SpaceMono-Regular.ttf</string>
+		<string>SpaceMono-Bold.ttf</string>
+		<string>SpaceGrotesk.ttf</string>
+		<string>PoiretOne-Regular.ttf</string>
+		<string>JosefinSans.ttf</string>
+		<string>LilitaOne-Regular.ttf</string>
+		<string>Fredoka.ttf</string>
+		<string>CormorantGaramond.ttf</string>
+		<string>MsMadi-Regular.ttf</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UIRequiresFullScreen</key>
+	<true/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+	</array>
+</dict>
+</plist>

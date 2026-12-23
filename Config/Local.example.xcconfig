@@ -1,0 +1,5 @@
+// Copy to Local.xcconfig. Only needed to run on a real device.
+// The app's bundle ID is this prefix plus ".photobooth".
+BUNDLE_ID_PREFIX = com.yourname
+// Your ten-character Apple team ID (developer.apple.com, Membership details).
+DEVELOPMENT_TEAM = YOURTEAMID

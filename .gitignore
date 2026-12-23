@@ -1,0 +1,35 @@
+.DS_Store
+*.log
+
+# Xcode and Swift. The project file is made by `xcodegen generate`.
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+.build/
+.swiftpm/
+build/
+*.xcresult
+*.xcarchive
+*.ipa
+
+# Local settings and signing
+Config/Local.xcconfig
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.pem
+*.mobileprovision
+
+# Editors and agents
+.idea/
+.vscode/
+__pycache__/
+AGENTS.md
+CLAUDE.md
+.claude/
+.agents/
+.scratch/
+.superpowers/
+.playwright-mcp/
