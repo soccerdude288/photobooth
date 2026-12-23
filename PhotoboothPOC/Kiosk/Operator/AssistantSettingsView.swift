@@ -17,7 +17,7 @@ enum AssistantServices {
 
     static let settings: AssistantSettings = {
         guard isFake else { return AssistantSettings() }
-        let suite = KioskLaunch.storage.suiteName("com.example.photobooth.preview.assistant")
+        let suite = KioskLaunch.storage.suiteName("\(BoothStorage.appID).preview.assistant")
         UserDefaults().removePersistentDomain(forName: suite)
         return AssistantSettings(defaults: UserDefaults(suiteName: suite) ?? KioskLaunch.storage.defaults)
     }()

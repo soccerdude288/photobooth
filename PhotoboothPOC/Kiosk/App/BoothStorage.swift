@@ -23,15 +23,17 @@ struct BoothStorage: @unchecked Sendable {
     let boothNamePrefix: String
     let isSandbox: Bool
 
+    static let appID = Bundle.main.bundleIdentifier ?? "com.example.photobooth"
     static let sandboxFolderName = "TestSandbox"
     static let sandboxSuffix = "testsandbox"
 
-    /// The booth: Application Support, Documents, tmp, `.standard` and `com.example.photobooth.*`.
+    /// The booth: Application Support, Documents, tmp, `.standard` and the app's bundle id as the
+    /// Keychain prefix, so an update signed with the same id finds what it saved.
     static let booth = BoothStorage(
         supportURL: FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0],
         documentsURL: FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0],
         temporaryURL: FileManager.default.temporaryDirectory,
-        defaultsSuite: nil, keychainPrefix: "com.example.photobooth", boothNamePrefix: "", isSandbox: false)
+        defaultsSuite: nil, keychainPrefix: appID, boothNamePrefix: "", isSandbox: false)
 
     /// The test sandbox inside `booth`: `TestSandbox/` under its Application Support, the suite and
     /// Keychain prefix `<booth prefix>.testsandbox`, and pairings named "Test …".
@@ -61,7 +63,7 @@ struct BoothStorage: @unchecked Sendable {
     func suiteName(_ name: String) -> String { defaultsSuite.map { "\($0).\(name)" } ?? name }
     func defaults(named name: String) -> UserDefaults { UserDefaults(suiteName: suiteName(name)) ?? defaults }
     /// The names passed to `defaults(named:)` and `suiteName(_:)`; `BoothFootprint` watches their booth suites.
-    static let namedSuites = ["KioskPreview", "RemoteDemoBooth", "com.example.photobooth.preview.assistant"]
+    static let namedSuites = ["KioskPreview", "RemoteDemoBooth", "\(appID).preview.assistant"]
 
     func keychainService(_ name: String) -> String { "\(keychainPrefix).\(name)" }
     /// The Keychain services the app uses: the Remote's pairings, the AI assistant's key and the share site's upload token.

@@ -69,7 +69,7 @@ final class SandboxGuard: NSObject, XCTestObservation {
 
         func clean() {
             // The booth's domain and named suites (a change to those already stopped the run above).
-            let kept = Set([Bundle.main.bundleIdentifier ?? "com.example.photobooth"] + BoothStorage.namedSuites)
+            let kept = Set([BoothStorage.appID] + BoothStorage.namedSuites)
             // cfprefsd writes a suite's plist (an empty one after removePersistentDomain) a moment
             // after the test that used it, so the files are removed (not the domains, which would
             // write them again) until none has appeared for a second.

@@ -367,7 +367,7 @@ struct AssistantKeyTests {
 
     @Test func theKeychainItemIsTheAssistantsOwn() {
         // The booth's item; a test run uses the sandbox's (TestSandboxTests).
-        #expect(BoothStorage.booth.keychainService("assistant") == "com.example.photobooth.assistant")
+        #expect(BoothStorage.booth.keychainService("assistant") == "\(BoothStorage.appID).assistant")
         #expect(AssistantKey.service == KioskLaunch.storage.keychainService("assistant"))
         #expect(KeychainSecretStore(service: AssistantKey.service).service != KeychainSecretStore().service)
     }

@@ -226,7 +226,7 @@ struct UploadTokenAndQRImageTests {
     }
 
     @Test func theTokenHasItsOwnKeychainService() {
-        #expect(BoothStorage.booth.keychainService("share") == "com.example.photobooth.share")
+        #expect(BoothStorage.booth.keychainService("share") == "\(BoothStorage.appID).share")
         #expect(KioskLaunch.storage.keychainServices.contains(UploadToken.service), "the test sandbox wipes it")
     }
 

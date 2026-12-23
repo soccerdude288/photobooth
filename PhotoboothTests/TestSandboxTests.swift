@@ -45,13 +45,13 @@ struct TestSandboxTests {
 
     @Test func theDefaultsSuiteAndKeychainServicesAreNotTheBooths() {
         let booth = BoothStorage.booth
-        #expect(sandbox.defaultsSuite == "com.example.photobooth.testsandbox")
+        #expect(sandbox.defaultsSuite == "\(BoothStorage.appID).testsandbox")
         #expect(sandbox.defaults !== UserDefaults.standard)
         #expect(sandbox.defaults(named: "KioskPreview") !== booth.defaults(named: "KioskPreview"))
-        #expect(sandbox.suiteName("KioskPreview") == "com.example.photobooth.testsandbox.KioskPreview")
+        #expect(sandbox.suiteName("KioskPreview") == "\(BoothStorage.appID).testsandbox.KioskPreview")
 
-        #expect(KeychainSecretStore().service == "com.example.photobooth.testsandbox.remote")
-        #expect(AssistantKey.service == "com.example.photobooth.testsandbox.assistant")
+        #expect(KeychainSecretStore().service == "\(BoothStorage.appID).testsandbox.remote")
+        #expect(AssistantKey.service == "\(BoothStorage.appID).testsandbox.assistant")
         #expect(Set(sandbox.keychainServices).isDisjoint(with: booth.keychainServices))
 
         // A sandboxed booth pairing is new, and its Bonjour name says it's a test booth.
@@ -72,8 +72,8 @@ struct TestSandboxTests {
         #expect(booth.remoteDownloadsURL == FileManager.default.temporaryDirectory.appendingPathComponent("RemoteDownloads", isDirectory: true))
         #expect(booth.defaultsSuite == nil && booth.defaults === UserDefaults.standard)
         #expect(booth.suiteName("KioskPreview") == "KioskPreview")
-        #expect(booth.keychainService("remote") == "com.example.photobooth.remote")
-        #expect(booth.keychainService("assistant") == "com.example.photobooth.assistant")
+        #expect(booth.keychainService("remote") == "\(BoothStorage.appID).remote")
+        #expect(booth.keychainService("assistant") == "\(BoothStorage.appID).assistant")
         #expect(booth.boothNamePrefix.isEmpty)
     }
 
