@@ -61,6 +61,9 @@ struct DeviceToolsView: View {
             } footer: {
                 Text("The AI assistant helps design Layouts at home. QR code sharing holds the site and token for QR codes on Review. Diagnostics has the camera log and Send logs.")
             }
+
+            // Last, so the pages' links above it stay on the booth iPad's first screen.
+            Section { DetailRow("App version", value: RemoteHost.bundleVersion) }
         }
         .navigationTitle("Device & tools")
         .accessibilityElement(children: .contain)

@@ -32,7 +32,7 @@ final class StatusColumnsUITests: XCTestCase {
 
         // Other pages and back, as an Operator does: coming back used to leave the left column 35 pt lower.
         for (page, name) in [("gallery", "Gallery"), ("printer", "Printer")] {
-            app.descendants(matching: .any)["operatorSection.\(page)"].firstMatch.tap()
+            app.operatorRow(name).tap()
             XCTAssertTrue(right.waitForNonExistence(timeout: 5))
             Thread.sleep(forTimeInterval: 1)
             snap(app, page)
@@ -40,7 +40,7 @@ final class StatusColumnsUITests: XCTestCase {
             let title = app.navigationBars.staticTexts[name].firstMatch
             XCTAssertTrue(title.exists, "\(name) title")
             XCTAssertGreaterThan(title.frame.height, 30, "\(name) keeps its large title")
-            app.descendants(matching: .any)["operatorSection.status"].firstMatch.tap()
+            app.operatorRow("Status").tap()
             XCTAssertTrue(right.waitForExistence(timeout: 5))
             check(app, "after \(page)")
         }

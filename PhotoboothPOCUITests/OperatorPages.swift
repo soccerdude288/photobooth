@@ -24,12 +24,14 @@ extension XCUIApplication {
     }
 
     /// A page's row in the sidebar.
-    func operatorRow(_ title: String) -> XCUIElement {
-        guard let section = Self.operatorSections[title] else {
-            XCTFail("No Operator Mode page is called \(title)")
-            return staticTexts[title].firstMatch
+    func operatorRow(_ page: String) -> XCUIElement {
+        guard let section = Self.operatorSections[page] else {
+            XCTFail("No Operator Mode page is called \(page)")
+            return staticTexts[page].firstMatch
         }
-        return descendants(matching: .any).matching(identifier: "operatorSection.\(section)").firstMatch
+        // The identifier is on the row's icon and its title; only the title takes a tap.
+        let title = staticTexts.matching(identifier: "operatorSection.\(section)").firstMatch
+        return title.exists ? title : descendants(matching: .any).matching(identifier: "operatorSection.\(section)").firstMatch
     }
 
     /// Opens a page, first going back to the list when it's covered (iPhone, or a pushed page).

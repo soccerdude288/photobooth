@@ -142,7 +142,7 @@ final class PortraitBoothUITests: XCTestCase {
     }
 
     private func openDevicePage() -> Bool {
-        let row = app.descendants(matching: .any)["operatorSection.device"].firstMatch
+        let row = app.operatorRow("Device & tools")
         guard row.waitForExistence(timeout: 5) else { return false }
         row.tap()
         return app.segmentedControls["boothOrientationPicker"].waitForExistence(timeout: 5)
